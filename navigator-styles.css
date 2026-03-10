@@ -1,0 +1,152 @@
+/* =========================================================================
+   Conversation Navigator Sidebar
+   ========================================================================= */
+
+#chatgpt-nav-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0; /* Overridden by JS — fallback only */
+  width: 200px; /* Overridden by JS — fallback only */
+  height: 100vh;
+  z-index: 999990;
+  background: rgba(23, 23, 23, 0.97);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.25s ease, opacity 0.25s ease;
+  overflow: hidden;
+}
+
+#chatgpt-nav-sidebar.gn-collapsed {
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Header */
+.gn-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.gn-title {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.gn-count {
+  background: rgba(16, 163, 127, 0.2);
+  color: #10a37f;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 8px;
+}
+
+/* Scrollable prompt list */
+.gn-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 0;
+}
+
+.gn-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.gn-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gn-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+.gn-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Individual prompt item */
+.gn-item {
+  padding: 8px 14px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.gn-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Active prompt — currently in view */
+.gn-item.gn-active {
+  background: rgba(16, 163, 127, 0.08);
+  color: rgba(255, 255, 255, 0.95);
+  border-left-color: #10a37f;
+  font-weight: 500;
+}
+
+/* =========================================================================
+   Toggle Button
+   ========================================================================= */
+
+#chatgpt-nav-toggle {
+  position: fixed;
+  top: 50%;
+  left: 200px; /* Overridden by JS — fallback only */
+  transform: translateY(-50%);
+  z-index: 999991;
+  width: 24px;
+  height: 48px;
+  background: rgba(23, 23, 23, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: left 0.25s ease, background 0.15s, color 0.15s;
+}
+
+#chatgpt-nav-toggle:hover {
+  background: rgba(40, 40, 40, 0.95);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+#chatgpt-nav-toggle.gn-toggle-collapsed {
+  left: 0; /* Overridden by JS — fallback only */
+}
+
+/* =========================================================================
+   Responsive — hide navigator on narrow viewports where ChatGPT collapses
+   its own sidebar (overlay mode)
+   ========================================================================= */
+
+@media (max-width: 900px) {
+  #chatgpt-nav-sidebar {
+    display: none !important;
+  }
+
+  #chatgpt-nav-toggle {
+    display: none !important;
+  }
+}

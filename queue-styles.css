@@ -1,0 +1,203 @@
+/* =========================================================================
+   Queue Panel — positioned above the ChatGPT input bar
+   ========================================================================= */
+
+#chatgpt-queue-panel {
+  position: fixed;
+  z-index: 999998;
+  background: rgba(33, 33, 33, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 0;
+  max-height: 300px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  display: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#chatgpt-queue-panel.gq-visible {
+  display: block;
+}
+
+#chatgpt-queue-panel.gq-collapsed .gq-items {
+  display: none;
+}
+
+/* Header */
+.gq-header {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  user-select: none;
+}
+
+.gq-collapse-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s;
+}
+
+#chatgpt-queue-panel.gq-collapsed .gq-collapse-btn {
+  transform: rotate(-90deg);
+}
+
+.gq-label {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 500;
+  margin-left: 6px;
+}
+
+.gq-badge {
+  background: rgba(16, 163, 127, 0.25);
+  color: #10a37f;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 7px;
+  border-radius: 10px;
+  margin-left: 8px;
+}
+
+.gq-clear-btn {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.gq-clear-btn:hover {
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Items container */
+.gq-items {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.gq-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.gq-item:last-child {
+  border-bottom: none;
+}
+
+.gq-item-badge {
+  background: rgba(16, 163, 127, 0.2);
+  color: #10a37f;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.gq-item-text {
+  flex: 1;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.gq-item-remove {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.gq-item-remove:hover {
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Drag handle */
+.gq-item-handle {
+  color: rgba(255, 255, 255, 0.25);
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0 2px;
+}
+
+.gq-item-handle:hover {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.gq-item-handle:active {
+  cursor: grabbing;
+}
+
+/* Drag states */
+.gq-item-dragging {
+  opacity: 0.4;
+}
+
+.gq-item-dragover {
+  border-top: 2px solid #10a37f;
+}
+
+/* =========================================================================
+   "Add to Queue" button — near the send button
+   ========================================================================= */
+
+#chatgpt-add-to-queue-btn {
+  position: fixed;
+  z-index: 999998;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 12px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+#chatgpt-add-to-queue-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.gq-add-label {
+  pointer-events: none;
+}

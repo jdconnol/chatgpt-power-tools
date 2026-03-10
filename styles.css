@@ -1,0 +1,30 @@
+#chatgpt-scroll-to-bottom-btn {
+  position: fixed;
+  z-index: 999999;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(47, 47, 47, 0.9);
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: opacity 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  opacity: 1;
+  /* Default fallback position — will be overridden by JS */
+  bottom: 90px;
+  right: 100px;
+}
+
+#chatgpt-scroll-to-bottom-btn:hover {
+  background: rgba(70, 70, 70, 0.95);
+  transform: scale(1.1);
+}
+
+#chatgpt-scroll-to-bottom-btn.gsb-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
